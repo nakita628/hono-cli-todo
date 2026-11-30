@@ -73,7 +73,8 @@ const ReadTodoInput = z
  * LIMIT 1
  * ```
  *
- * @param input - todoId: Todo の主キー（サーバー発行の cuid2）
+ * @param input - 取得・削除する Todo の指定
+ * @param input.todoId - Todo の主キー（サーバー発行の cuid2、brand 付き `TodoId`）
  * @returns 該当する Todo の行。該当なしなら `undefined`。
  */
 export function readTodo(input: z.infer<typeof ReadTodoInput>) {
@@ -121,7 +122,8 @@ const CreateTodoInput = z
  * RETURNING *
  * ```
  *
- * @param input - title: タイトル（やること）
+ * @param input - 挿入する値
+ * @param input.title - タイトル（やること）
  * @returns 挿入された Todo の行（`RETURNING *`）。`createdAt` / `updatedAt` は `Date`。
  */
 export function createTodo(input: z.infer<typeof CreateTodoInput>) {
@@ -175,6 +177,9 @@ const UpdateTodoInput = z
  * ```
  *
  * @param input - todoId と変更するフィールド。省略したキーはそのまま残る
+ * @param input.todoId - Todo の主キー（サーバー発行の cuid2、brand 付き `TodoId`）
+ * @param input.title - 変更する場合の新しいタイトル
+ * @param input.completed - 変更する場合の新しい完了フラグ
  * @returns 更新後の Todo の行。該当なしなら `undefined`。
  */
 export function updateTodo(input: z.infer<typeof UpdateTodoInput>) {
@@ -225,7 +230,8 @@ const DeleteTodoInput = z
  * RETURNING id
  * ```
  *
- * @param input - todoId: Todo の主キー（サーバー発行の cuid2）
+ * @param input - 取得・削除する Todo の指定
+ * @param input.todoId - Todo の主キー（サーバー発行の cuid2、brand 付き `TodoId`）
  * @returns 削除した行の `{ id }`。該当なしなら `undefined`。
  */
 export function deleteTodo(input: z.infer<typeof DeleteTodoInput>) {

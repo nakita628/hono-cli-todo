@@ -33,7 +33,7 @@ export const app = new OpenAPIHono<AppEnv>({
             field: issue.path.join('.'),
             message: issue.message,
           })),
-        },
+        } as const,
         422,
         { 'Content-Type': 'application/problem+json' },
       )
@@ -52,7 +52,7 @@ app.onError((err, c) => {
       status: 500,
       detail: '予期しないエラーが発生しました。',
       instance: c.req.path,
-    },
+    } as const,
     500,
     { 'Content-Type': 'application/problem+json' },
   )

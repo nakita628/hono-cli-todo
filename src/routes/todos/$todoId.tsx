@@ -7,9 +7,10 @@ import { getTodosTodoIdQueryOptions } from '@/hooks'
 
 export const Route = createFileRoute('/todos/$todoId')({
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(
-      getTodosTodoIdQueryOptions({ param: { todoId: params.todoId } }),
-    ),
+    context.queryClient.query({
+      ...getTodosTodoIdQueryOptions({ param: { todoId: params.todoId } }),
+      staleTime: 'static',
+    }),
   pendingComponent: () => <Message>読み込み中…</Message>,
   errorComponent: () => (
     <Message>

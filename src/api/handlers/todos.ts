@@ -3,15 +3,14 @@ import { Cause, Effect, Match } from 'effect'
 
 import { AppLive } from '@/api/layers'
 import type { AppEnv } from '@/api/lib'
-import {
+import type {
   deleteTodosTodoIdRoute,
   getTodosRoute,
   getTodosTodoIdRoute,
   patchTodosTodoIdRoute,
   postTodosRoute,
-  TodoListSchema,
-  TodoSchema,
 } from '@/api/routes'
+import { TodoListSchema, TodoSchema } from '@/api/routes'
 import * as TodoUseCase from '@/api/usecases'
 
 /**
@@ -48,12 +47,12 @@ export const getTodosRouteHandler: RouteHandler<typeof getTodosRoute, AppEnv> = 
               Effect.as(
                 c.json(
                   {
-                    type: '/problems/service-unavailable' as const,
-                    title: 'サービス利用不可' as const,
-                    status: 503 as const,
+                    type: '/problems/service-unavailable',
+                    title: 'サービス利用不可',
+                    status: 503,
                     detail: 'サービスが一時的に利用できません。時間をおいて再試行してください。',
                     instance: c.req.path,
-                  },
+                  } as const,
                   503,
                   { 'Content-Type': 'application/problem+json' },
                 ),
@@ -103,12 +102,12 @@ export const getTodosTodoIdRouteHandler: RouteHandler<typeof getTodosTodoIdRoute
             Effect.succeed(
               c.json(
                 {
-                  type: '/problems/not-found' as const,
-                  title: '見つかりません' as const,
-                  status: 404 as const,
+                  type: '/problems/not-found',
+                  title: '見つかりません',
+                  status: 404,
                   detail: error.message,
                   instance: c.req.path,
-                },
+                } as const,
                 404,
                 { 'Content-Type': 'application/problem+json' },
               ),
@@ -119,12 +118,12 @@ export const getTodosTodoIdRouteHandler: RouteHandler<typeof getTodosTodoIdRoute
               Effect.as(
                 c.json(
                   {
-                    type: '/problems/service-unavailable' as const,
-                    title: 'サービス利用不可' as const,
-                    status: 503 as const,
+                    type: '/problems/service-unavailable',
+                    title: 'サービス利用不可',
+                    status: 503,
                     detail: 'サービスが一時的に利用できません。時間をおいて再試行してください。',
                     instance: c.req.path,
-                  },
+                  } as const,
                   503,
                   { 'Content-Type': 'application/problem+json' },
                 ),
@@ -172,12 +171,12 @@ export const postTodosRouteHandler: RouteHandler<typeof postTodosRoute, AppEnv> 
               Effect.as(
                 c.json(
                   {
-                    type: '/problems/service-unavailable' as const,
-                    title: 'サービス利用不可' as const,
-                    status: 503 as const,
+                    type: '/problems/service-unavailable',
+                    title: 'サービス利用不可',
+                    status: 503,
                     detail: 'サービスが一時的に利用できません。時間をおいて再試行してください。',
                     instance: c.req.path,
-                  },
+                  } as const,
                   503,
                   { 'Content-Type': 'application/problem+json' },
                 ),
@@ -230,12 +229,12 @@ export const patchTodosTodoIdRouteHandler: RouteHandler<typeof patchTodosTodoIdR
             Effect.succeed(
               c.json(
                 {
-                  type: '/problems/not-found' as const,
-                  title: '見つかりません' as const,
-                  status: 404 as const,
+                  type: '/problems/not-found',
+                  title: '見つかりません',
+                  status: 404,
                   detail: error.message,
                   instance: c.req.path,
-                },
+                } as const,
                 404,
                 { 'Content-Type': 'application/problem+json' },
               ),
@@ -246,12 +245,12 @@ export const patchTodosTodoIdRouteHandler: RouteHandler<typeof patchTodosTodoIdR
               Effect.as(
                 c.json(
                   {
-                    type: '/problems/service-unavailable' as const,
-                    title: 'サービス利用不可' as const,
-                    status: 503 as const,
+                    type: '/problems/service-unavailable',
+                    title: 'サービス利用不可',
+                    status: 503,
                     detail: 'サービスが一時的に利用できません。時間をおいて再試行してください。',
                     instance: c.req.path,
-                  },
+                  } as const,
                   503,
                   { 'Content-Type': 'application/problem+json' },
                 ),
@@ -307,7 +306,7 @@ export const deleteTodosTodoIdRouteHandler: RouteHandler<typeof deleteTodosTodoI
                   status: 404,
                   detail: error.message,
                   instance: c.req.path,
-                },
+                } as const,
                 404,
                 { 'Content-Type': 'application/problem+json' },
               ),
@@ -323,7 +322,7 @@ export const deleteTodosTodoIdRouteHandler: RouteHandler<typeof deleteTodosTodoI
                     status: 503,
                     detail: 'サービスが一時的に利用できません。時間をおいて再試行してください。',
                     instance: c.req.path,
-                  },
+                  } as const,
                   503,
                   { 'Content-Type': 'application/problem+json' },
                 ),

@@ -187,6 +187,7 @@ const DeleteTodoInput = z
  *
  * @param input - パスパラメータ
  * @param input.todoId - Todo の id（brand 付き `TodoId`）
+ * @returns なし（`void`）。削除できたことだけを表す。
  * @throws NotFoundError - その id の Todo が無いとき（→ 404）。
  */
 export function deleteTodo(input: z.infer<typeof DeleteTodoInput>) {

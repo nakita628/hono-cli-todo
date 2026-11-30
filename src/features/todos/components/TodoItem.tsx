@@ -18,14 +18,27 @@ export function TodoItem({ todo }: { todo: Todo }) {
   const patch = usePatchTodosTodoId({ mutation: invalidate })
   const del = useDeleteTodosTodoId({ mutation: invalidate })
 
-  const toggle = () =>
+  const toggle = () => {
     patch.mutate(
       { param: { todoId: todo.id }, json: { completed: !todo.completed } },
-      { onError: () => toast.error('更新に失敗しました') },
+      {
+        onError: () => {
+          toast.error('更新に失敗しました')
+        },
+      },
     )
+  }
 
-  const remove = () =>
-    del.mutate({ param: { todoId: todo.id } }, { onError: () => toast.error('削除に失敗しました') })
+  const remove = () => {
+    del.mutate(
+      { param: { todoId: todo.id } },
+      {
+        onError: () => {
+          toast.error('削除に失敗しました')
+        },
+      },
+    )
+  }
 
   return (
     <li className={css({ display: 'flex', alignItems: 'center', gap: '3', py: '3' })}>
