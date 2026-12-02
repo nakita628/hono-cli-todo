@@ -2,7 +2,7 @@ import type { RouteHandler } from '@hono/zod-openapi'
 import { Cause, Effect, Match } from 'effect'
 
 import { AppLive } from '@/api/layers'
-import type { AppEnv } from '@/api/lib'
+import type { Env } from '@/api/lib'
 import type {
   deleteTodosTodoIdRoute,
   getTodosRoute,
@@ -36,7 +36,7 @@ import * as TodoUseCase from '@/api/usecases'
  *   Note over H: 成功時は TodoListSchema.parse でレスポンスを検証する（Date → ISO）。<br/>契約とずれていれば例外になり、app.onError が 500 を返す
  * ```
  */
-export const getTodosRouteHandler: RouteHandler<typeof getTodosRoute, AppEnv> = (c) => {
+export const getTodosRouteHandler: RouteHandler<typeof getTodosRoute, Env> = (c) => {
   return Effect.runPromise(
     Effect.matchEffect(TodoUseCase.readTodos(), {
       onSuccess: (value) => Effect.succeed(c.json(TodoListSchema.parse(value), 200)),
@@ -91,7 +91,7 @@ export const getTodosRouteHandler: RouteHandler<typeof getTodosRoute, AppEnv> = 
  *   Note over H: 成功時は TodoSchema.parse でレスポンスを検証する（Date → ISO）。<br/>契約とずれていれば例外になり、app.onError が 500 を返す
  * ```
  */
-export const getTodosTodoIdRouteHandler: RouteHandler<typeof getTodosTodoIdRoute, AppEnv> = (c) => {
+export const getTodosTodoIdRouteHandler: RouteHandler<typeof getTodosTodoIdRoute, Env> = (c) => {
   const data = c.req.valid('param')
   return Effect.runPromise(
     Effect.matchEffect(TodoUseCase.readTodo(data), {
@@ -159,7 +159,7 @@ export const getTodosTodoIdRouteHandler: RouteHandler<typeof getTodosTodoIdRoute
  *   Note over H: 成功時は TodoSchema.parse でレスポンスを検証する（Date → ISO）。<br/>契約とずれていれば例外になり、app.onError が 500 を返す
  * ```
  */
-export const postTodosRouteHandler: RouteHandler<typeof postTodosRoute, AppEnv> = (c) => {
+export const postTodosRouteHandler: RouteHandler<typeof postTodosRoute, Env> = (c) => {
   const data = c.req.valid('json')
   return Effect.runPromise(
     Effect.matchEffect(TodoUseCase.createTodo(data), {
@@ -216,7 +216,7 @@ export const postTodosRouteHandler: RouteHandler<typeof postTodosRoute, AppEnv> 
  *   Note over H: 成功時は TodoSchema.parse でレスポンスを検証する（Date → ISO）。<br/>契約とずれていれば例外になり、app.onError が 500 を返す
  * ```
  */
-export const patchTodosTodoIdRouteHandler: RouteHandler<typeof patchTodosTodoIdRoute, AppEnv> = (
+export const patchTodosTodoIdRouteHandler: RouteHandler<typeof patchTodosTodoIdRoute, Env> = (
   c,
 ) => {
   const data = { ...c.req.valid('param'), ...c.req.valid('json') }
@@ -288,7 +288,7 @@ export const patchTodosTodoIdRouteHandler: RouteHandler<typeof patchTodosTodoIdR
  *   end
  * ```
  */
-export const deleteTodosTodoIdRouteHandler: RouteHandler<typeof deleteTodosTodoIdRoute, AppEnv> = (
+export const deleteTodosTodoIdRouteHandler: RouteHandler<typeof deleteTodosTodoIdRoute, Env> = (
   c,
 ) => {
   const data = c.req.valid('param')

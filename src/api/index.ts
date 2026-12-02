@@ -8,7 +8,7 @@ import {
   patchTodosTodoIdRouteHandler,
   postTodosRouteHandler,
 } from '@/api/handlers'
-import type { AppEnv } from '@/api/lib'
+import type { Env } from '@/api/lib'
 import { localBindings } from '@/api/middleware/local-bindings'
 import {
   deleteTodosTodoIdRoute,
@@ -18,7 +18,7 @@ import {
   postTodosRoute,
 } from '@/api/routes'
 
-export const app = new OpenAPIHono<AppEnv>({
+export const app = new OpenAPIHono<Env>({
   defaultHook: (result, c) => {
     if (!result.success) {
       return c.json(
